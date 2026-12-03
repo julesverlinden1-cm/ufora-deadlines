@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%85%3C/text%3E%3C/svg%3E">
+<title>Ufora deadlines</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#14171c;--muted:#667085;--faint:#98a2b3;--line:#e4e7ec;
+--red:#d92d20;--red-bg:#fff4f2;--amber:#b54708;--amber-bg:#fffaeb;--link:#1d4ed8;--shadow:0 1px 2px rgba(16,24,40,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#171a20;--text:#e9ebf0;--muted:#a0a8b8;--faint:#6b7385;
+--line:#262a33;--red:#ff7b6e;--red-bg:#2a1615;--amber:#fdb022;--amber-bg:#29210f;--link:#8fb0ff;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.banner{margin-top:16px;padding:10px 14px;border-radius:10px;background:var(--amber-bg);color:var(--amber);font-size:14px;border:1px solid color-mix(in srgb,var(--amber) 30%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat .n{font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:12px}
+.stat.next .n{font-size:15px;font-weight:650;line-height:1.3;margin-bottom:2px}
+h2{display:flex;align-items:baseline;gap:8px;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:34px 0 10px}
+h2 .count{color:var(--faint);font-weight:500}
+.card{position:relative;display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px 13px 18px;margin:8px 0;box-shadow:var(--shadow);overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.card.urgent{background:var(--red-bg);border-color:color-mix(in srgb,var(--red) 35%,transparent)}
+.card.soon{background:var(--amber-bg)}
+.card.past{opacity:.62}
+.date{flex:0 0 46px;text-align:center;padding-top:1px}
+.date .dow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.date .day{font-size:24px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.date .mon{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.body{min-width:0;flex:1}
+.title{font-weight:620;font-size:15.5px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:4px;color:var(--muted);font-size:13px}
+.course{display:inline-flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.badge{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:1px 7px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.when{margin-top:6px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.when .rel{color:var(--muted)}
+.urgent .when .rel{color:var(--red);font-weight:650}
+.soon .when .rel{color:var(--amber);font-weight:650}
+.links{margin-top:6px;display:flex;gap:14px;font-size:13px}
+.links a{color:var(--link);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.empty{color:var(--faint);font-size:14px;padding:4px 2px}
+footer{margin-top:48px;color:var(--faint);font-size:12px;line-height:1.6}
+@media (max-width:520px){.wrap{padding-top:22px}.stat.next{grid-column:1/-1}h1{font-size:24px}.card{gap:12px;padding:12px 14px 12px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ufora deadlines</h1>
+    <div class="sub" id="sub"></div>
+    <div id="banner"></div>
+  </header>
+  <div class="stats" id="stats"></div>
+  <main id="main"><noscript>This page needs JavaScript to show the deadlines.</noscript></main>
+  <footer>Generated automatically by ufora-sync from Ufora (Ghent University). Only titles and dates are
+  published here; course material stays private. All times are Brussels time.</footer>
+</div>
+<script type="application/json" id="ufora-data">{"generated":"2026-12-03T16:33:15Z","upcoming":[{"key":"1378307:assignment:145290","course":"Academische en Professionele Vaardigheden II","code":"K001488A_2026","type":"assignment","title":"Groepstaak 3","note":"","due":"2026-12-09T11:00:00Z","url":"https://ufora.ugent.be/d2l/lms/dropbox/user/folder_submit_files.d2l?ou=1378307&db=145290","file":"https://github.com/julesverlinden1-cm/ufora-vault/blob/main/courses/K001488A%20-%20Academische%20en%20Professionele%20Vaardigheden%20II/assignments/Groepstaak%203.md"},{"key":"1414316:assignment:144346","course":"European and Regional Integration Theories","code":"K001233B_2026","type":"assignment","title":"Reflection paper (only in case of more than two absences)","note":"","due":"2027-01-08T17:00:00Z","url":"https://ufora.ugent.be/d2l/lms/dropbox/user/folder_submit_files.d2l?ou=1414316&db=144346","file":"https://github.com/julesverlinden1-cm/ufora-vault/blob/main/courses/K001233B%20-%20European%20and%20Regional%20Integration%20Theories/assignments/Reflection%20paper%20%28only%20in%20case%20of%20more%20than%20two%20absences%29.md"},{"key":"1414316:assignment:144347","course":"European and Regional Integration Theories","code":"K001233B_2026","type":"assignment","title":"Theory-in-practice paper","note":"","due":"2027-01-08T17:00:00Z","url":"https://ufora.ugent.be/d2l/lms/dropbox/user/folder_submit_files.d2l?ou=1414316&db=144347","file":"https://github.com/julesverlinden1-cm/ufora-vault/blob/main/courses/K001233B%20-%20European%20and%20Regional%20Integration%20Theories/assignments/Theory-in-practice%20paper.md"}],"passed":[{"key":"1378307:quiz:134450","course":"Academische en Professionele Vaardigheden II","code":"K001488A_2026","type":"quiz","title":"APA-test AJ 2026-2027 - versie 2","note":"","due":"2026-11-25T10:30:00Z","url":"https://ufora.ugent.be/d2l/lms/quizzing/quizzing.d2l?ou=1378307&qi=134450","file":"https://github.com/julesverlinden1-cm/ufora-vault/blob/main/courses/K001488A%20-%20Academische%20en%20Professionele%20Vaardigheden%20II/quizzes.md"}],"open":[{"key":"1399149:assignment:141359","course":"Atelier kwalitatief onderzoek","code":"K001500A_2026","type":"assignment","title":"Q&A opdracht","note":"","due":null,"url":"https://ufora.ugent.be/d2l/lms/dropbox/user/folder_submit_files.d2l?ou=1399149&db=141359","file":"https://github.com/julesverlinden1-cm/ufora-vault/blob/main/courses/K001500A%20-%20Atelier%20kwalitatief%20onderzoek/assignments/Q%26A%20opdracht.md"},{"key":"1399149:assignment:141360","course":"Atelier kwalitatief onderzoek","code":"K001500A_2026","type":"assignment","title":"Taak 1","note":"","due":null,"url":"https://ufora.ugent.be/d2l/lms/dropbox/user/folder_submit_files.d2l?ou=1399149&db=141360","file":"https://github.com/julesverlinden1-cm/ufora-vault/blob/main/courses/K001500A%20-%20Atelier%20kwalitatief%20onderzoek/assignments/Taak%201.md"},{"key":"1399149:assignment:141361","course":"Atelier kwalitatief onderzoek","code":"K001500A_2026","type":"assignment","title":"Taak 2","note":"","due":null,"url":"https://ufora.ugent.be/d2l/lms/dropbox/user/folder_submit_files.d2l?ou=1399149&db=141361","file":"https://github.com/julesverlinden1-cm/ufora-vault/blob/main/courses/K001500A%20-%20Atelier%20kwalitatief%20onderzoek/assignments/Taak%202.md"},{"key":"1399149:assignment:141363","course":"Atelier kwalitatief onderzoek","code":"K001500A_2026","type":"assignment","title":"Taak 3","note":"","due":null,"url":"https://ufora.ugent.be/d2l/lms/dropbox/user/folder_submit_files.d2l?ou=1399149&db=141363","file":"https://github.com/julesverlinden1-cm/ufora-vault/blob/main/courses/K001500A%20-%20Atelier%20kwalitatief%20onderzoek/assignments/Taak%203.md"}],"events":[{"key":"1414316:event:595189","course":"European and Regional Integration Theories","code":"K001233B_2026","title":"K001233B. European and Regional Integration Theories, hoorcollege","start":"2026-12-09T09:00:00.000Z","end":"2026-12-09T12:00:00.000Z","all_day":false,"url":"https://ufora.ugent.be/d2l/le/calendar/1414316/event/671406/detailsview"},{"key":"1378307:event:594569","course":"Academische en Professionele Vaardigheden II","code":"K001488A_2026","title":"LES 11 APV II","start":"2026-12-09T12:00:00.000Z","end":"2026-12-09T13:30:00.000Z","all_day":false,"url":"https://ufora.ugent.be/d2l/le/calendar/1378307/event/670760/detailsview"}]}</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("ufora-data").textContent);
+  var TZ = "Europe/Brussels", HOUR = 36e5, DAY = 864e5;
+  var PALETTE = ["#3b82f6","#ec4899","#10b981","#f59e0b","#8b5cf6","#06b6d4","#ef4444","#84cc16",
+                 "#d946ef","#14b8a6","#f97316","#6366f1","#0ea5e9","#e11d48"];
+  var codes = [];
+  [].concat(D.upcoming, D.passed, D.open, D.events).forEach(function (x) {
+    if (codes.indexOf(x.code) < 0) codes.push(x.code);
+  });
+  codes.sort();
+  function colorOf(code) { return PALETTE[Math.max(0, codes.indexOf(code)) % PALETTE.length]; }
+
+  var partsFmt = new Intl.DateTimeFormat("en-GB", {timeZone: TZ, weekday: "short", day: "numeric",
+      month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"});
+  var ymdFmt = new Intl.DateTimeFormat("en-CA", {timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit"});
+  function parts(d) { var o = {}; partsFmt.formatToParts(d).forEach(function (p) { o[p.type] = p.value; }); return o; }
+  function dayNum(d) { var a = ymdFmt.format(d).split("-").map(Number); return Math.round(Date.UTC(a[0], a[1] - 1, a[2]) / DAY); }
+  function monday(dn) { return dn - (new Date(dn * DAY).getUTCDay() + 6) % 7; }
+  function stamp(d) { var p = parts(d); return p.weekday + " " + p.day + " " + p.month + " · " + p.hour + ":" + p.minute; }
+  function rel(d, now) {
+    var ms = d - now, dd = dayNum(d) - dayNum(now);
+    if (ms >= 0) {
+      if (ms < HOUR) return "in " + Math.max(1, Math.round(ms / 6e4)) + " min";
+      if (dd === 0) return "today, in " + Math.round(ms / HOUR) + " h";
+      if (dd === 1) return "tomorrow";
+      return "in " + dd + " days";
+    }
+    if (dd === 0) return "today";
+    if (dd === -1) return "yesterday";
+    return (-dd) + " days ago";
+  }
+  function ago(d, now) {
+    var h = (now - d) / HOUR;
+    if (h < 1) return "just now";
+    if (h < 24) return Math.round(h) + " h ago";
+    var n = Math.round(h / 24); return n + (n === 1 ? " day ago" : " days ago");
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function link(href, text) {
+    if (!href) return null;
+    var a = el("a", null, text); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a;
+  }
+  function card(it, now, isEvent) {
+    var c = el("div", "card");
+    c.style.setProperty("--c", colorOf(it.code));
+    var when = it[isEvent ? "start" : "due"] ? new Date(it[isEvent ? "start" : "due"]) : null;
+    if (when && !isEvent) {
+      var ms = when - now;
+      c.classList.add(ms < 0 ? "past" : ms < 48 * HOUR ? "urgent" : ms < 7 * DAY ? "soon" : "later");
+    }
+    var date = el("div", "date");
+    if (when) { var p = parts(when); date.append(el("div", "dow", p.weekday), el("div", "day", p.day), el("div", "mon", p.month)); }
+    else date.append(el("div", "day", "–"));
+    var body = el("div", "body");
+    body.append(el("div", "title", it.title + (it.note ? " (" + it.note + ")" : "")));
+    var meta = el("div", "meta"), course = el("span", "course");
+    course.append(el("span", "dot"), document.createTextNode(it.course));
+    meta.append(course, el("span", "badge", isEvent ? "event" : it.type));
+    body.append(meta);
+    if (when) {
+      var w = el("div", "when");
+      if (isEvent && it.all_day) w.append(document.createTextNode("All day"));
+      else {
+        w.append(el("strong", null, stamp(when)));
+        if (isEvent && it.end) { var e = parts(new Date(it.end)); w.append(document.createTextNode("–" + e.hour + ":" + e.minute)); }
+      }
+      w.append(document.createTextNode(" · "), el("span", "rel", rel(when, now)));
+      body.append(w);
+    }
+    var links = el("div", "links");
+    [link(it.url, "Open in Ufora ↗"), link(it.file, "Details ↗")].forEach(function (a) { if (a) links.append(a); });
+    if (links.childNodes.length) body.append(links);
+    c.append(date, body);
+    return c;
+  }
+  function section(title, items, now, opts) {
+    opts = opts || {};
+    var frag = document.createDocumentFragment(), h = el("h2", null, title);
+    h.append(el("span", "count", String(items.length)));
+    frag.append(h);
+    if (!items.length) frag.append(el("div", "empty", opts.empty || "Nothing here."));
+    items.forEach(function (it) { frag.append(card(it, now, opts.events)); });
+    return frag;
+  }
+  function stat(n, label, cls) {
+    var s = el("div", "stat" + (cls ? " " + cls : "")); s.append(el("div", "n", n), el("div", "l", label)); return s;
+  }
+  function render() {
+    var now = new Date(), today = dayNum(now), mon = monday(today), seen = {}, all = [];
+    D.upcoming.concat(D.passed).forEach(function (it) { if (!seen[it.key] && it.due) { seen[it.key] = 1; all.push(it); } });
+    var g = {week: [], next: [], later: [], passed: []};
+    all.forEach(function (it) {
+      var due = new Date(it.due);
+      if (due < now) { if (now - due <= 14 * DAY) g.passed.push(it); return; }
+      var dn = dayNum(due);
+      (dn < mon + 7 ? g.week : dn < mon + 14 ? g.next : g.later).push(it);
+    });
+    var asc = function (a, b) { return new Date(a.due) - new Date(b.due); };
+    g.week.sort(asc); g.next.sort(asc); g.later.sort(asc); g.passed.sort(function (a, b) { return asc(b, a); });
+    var events = D.events.filter(function (e) {
+      var s = new Date(e.start), en = new Date(e.end || e.start);
+      return en >= now && s - now <= 60 * DAY;
+    }).sort(function (a, b) { return new Date(a.start) - new Date(b.start); });
+
+    var gen = new Date(D.generated);
+    document.getElementById("sub").textContent = "Updated " + ago(gen, now) + " (" + stamp(gen) + ") · Brussels time";
+    var banner = document.getElementById("banner");
+    banner.replaceChildren();
+    if (now - gen > 2 * DAY) banner.append(el("div", "banner",
+      "This page was last refreshed " + ago(gen, now) + ". The Mac that updates it may be off or logged out of Ufora."));
+
+    var upcoming = g.week.concat(g.next, g.later), first = upcoming[0];
+    var stats = document.getElementById("stats");
+    stats.replaceChildren(
+      stat(String(g.week.length), "due this week"),
+      stat(String(upcoming.filter(function (x) { return new Date(x.due) - now <= 30 * DAY; }).length), "due in the next 30 days"),
+      first ? stat(first.title, "next: " + rel(new Date(first.due), now) + " · " + first.course, "next")
+            : stat("–", "nothing upcoming", "next"));
+
+    var main = document.getElementById("main");
+    main.replaceChildren(
+      section("This week", g.week, now, {empty: "Nothing due this week."}),
+      section("Next week", g.next, now, {empty: "Nothing due next week."}),
+      section("Later", g.later, now, {empty: "Nothing further ahead yet."}),
+      section("No due date", D.open, now, {empty: "None."}),
+      section("Passed · last 14 days", g.passed, now, {empty: "None."}),
+      section("Calendar · next 60 days", events, now, {events: true, empty: "No other calendar events."}));
+  }
+  render();
+  setInterval(render, 60000);
+})();
+</script>
+</body>
+</html>
